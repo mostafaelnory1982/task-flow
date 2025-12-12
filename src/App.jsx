@@ -1,34 +1,36 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
-
+import { useState } from 'react'
 function App() {
-  const [count, setCount] = useState(0)
+  const [taskTitle, setTaskTitle] = useState("");
+  const [taskDate, setTaskDate] = useState("");
+  const [tasks, setTasks] = useState([]);
+  
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <div className='app-container'>
+        <header className='hero-section'>
+          <div className='hero-message'>
+            <h1>Task Flow</h1>
+            <p>Stay organized, one task at a time.</p>
+          </div>
+          
+        </header>
+        <main className='main-content'>
+          <div className="input-group">
+            <input type="text" placeholder="What needs doing?" className="task-input" />
+            <input type="date" className="date-input" />
+            <button className="add-btn">Add Task</button>
+        </div>
+        <div className="task-sections">
+          <h2>My Tasks</h2>
+          <p>No tasks yet...</p>
+        </div>
+
+        </main>
+        <footer className="app-footer">
+          <p>© 2025 Done by Mostafa Elnory</p>
+        </footer>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
   )
 }
 
