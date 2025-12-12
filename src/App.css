@@ -151,13 +151,25 @@ line-height: 1.5rem;
 height: 4rem;
 padding: 1.25rem 1.25rem 0 1.25rem;
 flex-direction: row;
-align-items: flex-start;
+align-items: space-between;
 align-self: stretch;
+gap: 1rem;
 border-radius: 0.875rem;
 background: #FFF;
 box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.10), 0 1px 2px -1px rgba(0, 0, 0, 0.10);
 }
+.task-title{
+  font-size: 1.5rem;
+  flex-grow: 1;
+  line-height: 1.5rem;
+  color: #1F2937;
+} 
+.task-date{
+  font-size: 0.875rem;
 
+  line-height: 1.25rem;
+  color: #6B7280;
+}
 .app-footer{
   display: flex;
 width: 100%;
