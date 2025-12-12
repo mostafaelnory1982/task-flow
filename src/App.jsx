@@ -25,6 +25,18 @@ function App() {
     setTaskTitle("");
     setTaskDate("");
   }; 
+  
+  const toggleTaskCompletion = (taskId) => {
+    
+  const updatedTasks = tasks.map((task) => {
+      if (task.id === taskId) {
+        return { ...task, completed: !task.completed };
+      }
+      return task;
+    });
+
+    setTasks(updatedTasks);
+  };
 
 
   return (
@@ -38,6 +50,7 @@ function App() {
         </header>
         <main className='main-content'>
           <div className="input-group">
+            
             <input type="text" placeholder="What needs doing?" className="task-input" value={taskTitle}
             onChange={(e) => setTaskTitle(e.target.value)} />
             <input type="date" className="date-input" value={taskDate}
@@ -53,8 +66,18 @@ function App() {
             <ul className='task-list'>
               {tasks.map((task)=>(
                 <li key={task.id} className='task-item'>
-                 
-                    <span className="task-title">{task.title}</span>
+                    <input 
+                      type="checkbox" 
+                      checked={task.completed}  
+                      onChange={() => toggleTaskCompletion(task.id)} 
+                      style={{ marginRight: '10px', cursor: 'pointer', width: '18px', height: '18px' }} 
+                    />
+                    <span className="task-title" style={{ 
+                              textDecoration: task.completed ? 'line-through' : 'none',
+                              color: task.completed ? '#888' : '#131E29' // لون باهت لو خلصت
+                            }}>
+                            {task.title}
+                    </span>                    
                     <span className="task-date">{task.date}</span>
                   
                 </li>
